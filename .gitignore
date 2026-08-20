@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+
+.venv/
+venv/
+.env
+
+Entrada/*
+Salida/*
+
+*.csv
+*.xlsx
+*.xls
+
+.vscode/
+.idea/
