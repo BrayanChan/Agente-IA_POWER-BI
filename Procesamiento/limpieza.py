@@ -1,48 +1,36 @@
 """
-Modulo: Limpieza
-Encuesta para diseno del agente de IA (nivel medio superior)
-
-IMPORTANTE: el programa actual solo IDENTIFICA problemas (ver
-validacion.py) y los reporta (ver reportes.py); todavia no corrige
-ningun dato automaticamente. Este modulo queda preparado con funciones
-base de limpieza para cuando decidan dar ese siguiente paso, tomando
-como referencia los ejemplos ya documentados (correos con coma en vez
-de punto, edades escritas como "90 años", etc.). Ninguna de estas
-funciones se llama todavia desde main.py.
+Módulo: Limpieza
+Encuesta para diseño del agente de IA (nivel medio superior)
 """
 
-
-def limpiar_texto(valor):
-    """Quita espacios sobrantes al inicio/fin de un texto."""
-    if valor is None:
-        return valor
-    return str(valor).strip()
+import re
+import pandas as pd
 
 
-def corregir_correo_basico(valor):
+def identificar_columnas_texto(df):
+    """Identifica las columnas de tipo texto/cadena en el DataFrame."""
+    return df.select_dtypes(include=["object", "string"]).columns.tolist()
+
+
+def homogeneizar_textos_mayusculas(df):
     """
-    Corrige errores tipograficos simples y comunes en un correo:
-    coma en vez de punto, y espacios sobrantes.
-    No corrige correos sin "@" ni con demasiados simbolos invalidos;
-    esos casos deben marcarse para revision manual.
+    Identifica columnas de texto, elimina espacios innecesarios al inicio/final 
+    y convierte todos los valores de texto a MAYÚSCULAS.
     """
-    if valor is None:
-        return valor
+    df_limpio = df.copy()
+    cols_texto = identificar_columnas_texto(df_limpio)
 
-    texto = str(valor).strip()
-    texto = texto.replace(",", ".")
-    return texto
+    for col in cols_texto:
+        df_limpio[col] = df_limpio[col].apply(
+            lambda x: re.sub(r"\s+", " ", str(x).strip().upper()) if pd.notna(x) else x
+        )
+
+    return df_limpio
 
 
 def extraer_edad_de_texto(valor):
-    """
-    Intenta extraer un numero entero de un texto como "90 años" o
-    "20 años". Devuelve None si no se encuentra ningun numero.
-    """
-    import re
-
-    texto = str(valor)
-    coincidencia = re.search(r"-?\d+", texto)
-    if coincidencia:
-        return int(coincidencia.group())
-    return None
+    """Extrae un entero de textos como '18 años'."""
+    if pd.isna(valor):
+        return None
+    coincidencia = re.search(r"\d+", str(valor))
+    return int(coincidencia.group()) if coincidencia else None

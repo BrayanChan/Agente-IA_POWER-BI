@@ -1,52 +1,45 @@
 """
 Programa principal (con interfaz grafica)
-Encuesta para diseno del agente de IA (nivel medio superior)
-
-Este archivo SOLO contiene la interfaz grafica (ventana, botones,
-pestanas, tablas). Toda la logica de carga, exploracion, validacion,
-clasificacion y generacion del reporte vive en los modulos dentro de
-Procesamiento/ y se importa desde ahi.
-
-Ejecutar con: python main.py
-(la carpeta Procesamiento debe estar junto a este archivo)
-
-Requiere: pandas, openpyxl (para leer .xlsx), tkinter
-    pip install pandas openpyxl
+Encuesta para diseño del agente de IA (nivel medio superior)
 """
 import os
 import sys
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox, scrolledtext
 
-# Agregar la carpeta Procesamiento al path
+# Integración de Matplotlib con Tkinter
+import matplotlib
+matplotlib.use("TkAgg")
+from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+import matplotlib.pyplot as plt
+import seaborn as sns
+import pandas as pd
+
+# Agregar la carpeta Procesamiento al path de Python
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "Procesamiento"))
 
 from cargar_datos import leer_archivo
 from exploracion import texto_resumen_exploratorio, obtener_primeros_registros
 from reportes import generar_reporte
-import pandas as pd
+from normalizacion import ejecutar_normalizacion, guardar_datos_normalizados
+from analisis_estadistico import ejecutar_analisis_completo
+from normalizacion import ejecutar_normalizacion, corregir_especialidad
 
 
 class AplicacionEncuesta(tk.Tk):
-    """Ventana principal: permite elegir el archivo, muestra el resumen
-    exploratorio y el reporte de problemas en tablas, y permite exportar
-    el reporte a CSV."""
 
     def __init__(self):
         super().__init__()
-        self.title("Analisis de calidad de datos - Encuesta STEM")
-        self.geometry("1250x700")
+        self.title("Análisis de calidad y estadística - Encuesta STEM")
+        self.geometry("1250x750")
         self.minsize(850, 500)
 
         self.df = None
         self.reporte = None
         self.ruta_archivo = None
+        self.canvas_grafica = None
 
         self._construir_widgets()
-
-    # ------------------------------------------------------------------
-    # Construccion de la interfaz
-    # ------------------------------------------------------------------
 
     def _construir_widgets(self):
         barra = ttk.Frame(self, padding=10)
@@ -57,13 +50,19 @@ class AplicacionEncuesta(tk.Tk):
         )
         self.btn_abrir.pack(side="left")
 
-        self.btn_exportar = ttk.Button(
-            barra, text="Exportar reporte a CSV...",
-            command=self.exportar_reporte, state="disabled"
+        self.btn_normalizar = ttk.Button(
+            barra, text="Normalizar y Exportar Dataset...",
+            command=self.normalizar_y_exportar, state="disabled"
         )
-        self.btn_exportar.pack(side="left", padx=(10, 0))
+        self.btn_normalizar.pack(side="left", padx=(10, 0))
 
-        self.lbl_estado = ttk.Label(barra, text="Ningun archivo cargado.")
+        self.btn_analizar = ttk.Button(
+            barra, text="Ejecutar Análisis Estadístico",
+            command=self.ejecutar_analisis_gui, state="disabled"
+        )
+        self.btn_analizar.pack(side="left", padx=(10, 0))
+
+        self.lbl_estado = ttk.Label(barra, text="Ningún archivo cargado.")
         self.lbl_estado.pack(side="left", padx=(15, 0))
 
         self.notebook = ttk.Notebook(self)
@@ -71,10 +70,13 @@ class AplicacionEncuesta(tk.Tk):
 
         pestana_resumen = ttk.Frame(self.notebook)
         pestana_reporte = ttk.Frame(self.notebook)
+        pestana_estadistica = ttk.Frame(self.notebook)
+
         self.notebook.add(pestana_resumen, text="Resumen exploratorio")
         self.notebook.add(pestana_reporte, text="Reporte de problemas")
+        self.notebook.add(pestana_estadistica, text="Análisis Estadístico")
 
-        # --- Pestana Resumen ---
+        # --- Pestaña Resumen ---
         self.texto_resumen = scrolledtext.ScrolledText(
             pestana_resumen, wrap="none", font=("Consolas", 10), height=14
         )
@@ -87,7 +89,7 @@ class AplicacionEncuesta(tk.Tk):
 
         self.tabla_head = self._crear_tabla(pestana_resumen)
 
-        # --- Pestana Reporte ---
+        # --- Pestaña Reporte ---
         ttk.Label(
             pestana_reporte,
             text="Problemas de calidad encontrados y registros afectados:"
@@ -98,9 +100,32 @@ class AplicacionEncuesta(tk.Tk):
             "Registros afectados", "Valores encontrados",
         ]
         self.tabla_reporte = self._crear_tabla(pestana_reporte, columnas=columnas_reporte)
-
         self.lbl_total_reporte = ttk.Label(pestana_reporte, text="")
         self.lbl_total_reporte.pack(anchor="w", padx=8, pady=(4, 8))
+
+        # --- Pestaña Análisis Estadístico ---
+        sub_frame_ctrl = ttk.Frame(pestana_estadistica, padding=5)
+        sub_frame_ctrl.pack(side="top", fill="x")
+
+        ttk.Label(sub_frame_ctrl, text="Selecciona la pregunta de investigación:").pack(side="left", padx=5)
+        self.combo_preguntas = ttk.Combobox(
+            sub_frame_ctrl,
+            state="readonly",
+            width=55
+        )
+        self.combo_preguntas.pack(side="left", padx=5)
+        self.combo_preguntas.bind("<<ComboboxSelected>>", lambda e: self.actualizar_grafica_gui())
+
+        panel_split = ttk.PanedWindow(pestana_estadistica, orient="horizontal")
+        panel_split.pack(fill="both", expand=True, padx=5, pady=5)
+
+        frame_tabla_stat = ttk.Frame(panel_split)
+        self.frame_grafica = ttk.Frame(panel_split)
+
+        panel_split.add(frame_tabla_stat, weight=1)
+        panel_split.add(self.frame_grafica, weight=2)
+
+        self.tabla_estadistica = self._crear_tabla(frame_tabla_stat)
 
     def _crear_tabla(self, contenedor, columnas=None):
         marco = ttk.Frame(contenedor)
@@ -111,7 +136,7 @@ class AplicacionEncuesta(tk.Tk):
 
         for col in columnas:
             tabla.heading(col, text=col)
-            tabla.column(col, width=180, anchor="w", stretch=True)
+            tabla.column(col, width=150, anchor="w", stretch=True)
 
         scroll_y = ttk.Scrollbar(marco, orient="vertical", command=tabla.yview)
         scroll_x = ttk.Scrollbar(marco, orient="horizontal", command=tabla.xview)
@@ -127,7 +152,6 @@ class AplicacionEncuesta(tk.Tk):
 
     def _llenar_tabla(self, tabla, df_tabla):
         tabla.delete(*tabla.get_children())
-
         columnas = list(df_tabla.columns)
         tabla.configure(columns=columnas)
         for col in columnas:
@@ -136,7 +160,7 @@ class AplicacionEncuesta(tk.Tk):
                 longitud_maxima = max(len(str(col)), df_tabla[col].astype(str).str.len().max())
             else:
                 longitud_maxima = len(str(col))
-            ancho = min(max(longitud_maxima * 8 + 20, 120), 500)
+            ancho = min(max(longitud_maxima * 8 + 20, 100), 400)
             tabla.column(col, width=int(ancho), anchor="w", stretch=True)
 
         for _, fila in df_tabla.iterrows():
@@ -149,19 +173,10 @@ class AplicacionEncuesta(tk.Tk):
         widget.insert("1.0", contenido)
         widget.configure(state="disabled")
 
-    # ------------------------------------------------------------------
-    # Acciones
-    # ------------------------------------------------------------------
-
     def seleccionar_archivo(self):
         ruta = filedialog.askopenfilename(
-            title="Selecciona el archivo de respuestas de la encuesta",
-            filetypes=[
-                ("Archivos Excel o CSV", "*.xlsx *.xls *.csv"),
-                ("Excel", "*.xlsx *.xls"),
-                ("CSV", "*.csv"),
-                ("Todos los archivos", "*.*"),
-            ],
+            title="Selecciona el archivo de respuestas",
+            filetypes=[("Archivos Excel o CSV", "*.xlsx *.xls *.csv")]
         )
         if not ruta:
             return
@@ -180,43 +195,117 @@ class AplicacionEncuesta(tk.Tk):
         self._llenar_tabla(self.tabla_head, obtener_primeros_registros(df))
         self._llenar_tabla(self.tabla_reporte, self.reporte)
 
-        if self.reporte.empty:
-            self.lbl_total_reporte.configure(text="No se encontraron problemas de calidad de datos.")
-        else:
-            self.lbl_total_reporte.configure(text=f"Total de hallazgos distintos: {len(self.reporte)}")
-
         nombre_archivo = os.path.basename(ruta)
         self.lbl_estado.configure(
-            text=f"Archivo cargado: {nombre_archivo}  ({df.shape[0]} registros, {df.shape[1]} columnas)"
+            text=f"Cargado: {nombre_archivo} ({df.shape[0]} reg, {df.shape[1]} cols)"
         )
-        self.btn_exportar.configure(state="normal")
+        self.btn_normalizar.configure(state="normal")
+        self.btn_analizar.configure(state="normal")
 
-    def exportar_reporte(self):
-        if self.reporte is None:
+    def normalizar_y_exportar(self):
+        if self.df is None:
             return
-
-        ruta_sugerida = "reporte_problemas_encuesta.csv"
-        if self.ruta_archivo:
-            carpeta = os.path.dirname(self.ruta_archivo)
-            ruta_sugerida = os.path.join(carpeta, ruta_sugerida)
-
+        base, ext = os.path.splitext(self.ruta_archivo)
         ruta_destino = filedialog.asksaveasfilename(
-            title="Guardar reporte de problemas",
-            initialfile=os.path.basename(ruta_sugerida),
-            initialdir=os.path.dirname(ruta_sugerida) or ".",
-            defaultextension=".csv",
-            filetypes=[("Archivo CSV", "*.csv")],
+            initialfile=f"{os.path.basename(base)}_NORMALIZADO{ext}",
+            defaultextension=ext,
+            filetypes=[("Excel", "*.xlsx"), ("CSV", "*.csv")]
         )
-        if not ruta_destino:
+        if ruta_destino:
+            df_norm = ejecutar_normalizacion(self.df)
+            guardar_datos_normalizados(df_norm, ruta_destino)
+            messagebox.showinfo("Completado", "Dataset normalizado guardado.")
+
+    def ejecutar_analisis_gui(self):
+        """Ejecuta los cálculos estadísticos para las 8 preguntas."""
+        if self.df is None:
             return
 
-        try:
-            self.reporte.to_csv(ruta_destino, index=False, encoding="utf-8-sig")
-        except Exception as error:
-            messagebox.showerror("Error al guardar el reporte", str(error))
+        df_norm = ejecutar_normalizacion(self.df)
+        self.res_analisis, self.df_proc_analisis = ejecutar_analisis_completo(df_norm)
+
+        self.combo_preguntas['values'] = [
+            "1. Acceso y uso de tecnología (Tema 1, P1-P7)",
+            "2. Nivel de interés en STEM (Tema 3)",
+            "3. Ranking de valoración de aspectos STEM (Tema 3, P1-P8)",
+            "4. Relación Tecnología vs. Interés STEM",
+            "5. Apoyo familiar vs. Continuidad universitaria/STEM",
+            "6. Interés en STEM según el Grado Escolar",
+            "7. Factores que dificultan la continuidad profesional",
+            "8. Escolaridad de los padres/tutores vs. Interés STEM"
+        ]
+        self.combo_preguntas.current(0)
+        self.notebook.select(2)
+        self.actualizar_grafica_gui()
+
+    def actualizar_grafica_gui(self):
+        """Renderiza la tabla y gráfica para la pregunta elegida."""
+        if not hasattr(self, 'res_analisis'):
             return
 
-        messagebox.showinfo("Reporte guardado", f"El reporte se guardo correctamente en:\n{ruta_destino}")
+        idx = self.combo_preguntas.current() + 1
+        data = self.res_analisis.get(idx)
+
+        # Destruir canvas previo si existe
+        if self.canvas_grafica:
+            self.canvas_grafica.get_tk_widget().destroy()
+
+        self._llenar_tabla(self.tabla_estadistica, data["tabla"])
+
+        # Cierra todas las figuras de Matplotlib anteriores para liberar memoria
+        plt.close('all')
+
+        fig, ax = plt.subplots(figsize=(6.5, 4.2), dpi=100)
+
+        if idx == 1:
+            sns.barplot(data=data["tabla"], x="Media", y="Pregunta / Ítem", hue="Pregunta / Ítem", legend=False, ax=ax, palette="Blues_d")
+            ax.set_title(f"P1: Acceso y Uso de Tecnología (Promedio Tema: {data['promedio_tema']})")
+
+        elif idx == 2:
+            sns.barplot(data=data["tabla"], x="Media", y="Ítem STEM", hue="Ítem STEM", legend=False, ax=ax, palette="Greens_d")
+            ax.set_title(f"P2: Interés en STEM (Indicador Global: {data['indicador_stem']})")
+
+        elif idx == 3:
+            sns.barplot(data=data["tabla"], x="Media", y="Ítem STEM", hue="Ítem STEM", legend=False, ax=ax, palette="viridis")
+            ax.set_title("P3: Ranking de Aspectos STEM (Mayor a Menor Valoración)")
+
+        elif idx == 4:
+            sns.regplot(data=data["datos"], x="Indice_Tecnologia", y="Indice_STEM", ax=ax, color="teal")
+            ax.set_title(f"P4: Dispersión (Spearman rho = {data['rho']}, p = {data['p_val']})")
+
+        elif idx == 5:
+            if "col_apoyo" in data and data["col_apoyo"]:
+                sns.heatmap(data["tabla"], annot=True, fmt=".1f", cmap="YlGnBu", ax=ax)
+                ax.set_title(f"P5: Apoyo vs. Visión (% Fila) | rho={data['rho']}, p={data['p_val']}")
+            else:
+                ax.text(0.5, 0.5, "Sin variables para P5", ha='center')
+
+        elif idx == 6:
+            if "col_grado" in data and data["col_grado"]:
+                sns.boxplot(data=self.df_proc_analisis, x=data["col_grado"], y="Indice_STEM", hue=data["col_grado"], legend=False, ax=ax, palette="Set2")
+                ax.set_title(f"P6: Interés STEM por Grado (Kruskal-Wallis H={data['h_stat']}, p={data['p_val']})")
+            else:
+                ax.text(0.5, 0.5, "Sin columna de Grado", ha='center')
+
+        elif idx == 7:
+            if "col_factores" in data and data["col_factores"]:
+                ax.pie(data["tabla"]["Frecuencia (N)"], labels=data["tabla"]["Factor de Dificultad"], autopct='%1.1f%%', colors=sns.color_palette("Set3"))
+                ax.set_title("P7: Principales Dificultades para Continuidad")
+            else:
+                ax.text(0.5, 0.5, "Sin datos de factores", ha='center')
+
+        elif idx == 8:
+            if "col_escolaridad" in data and data["col_escolaridad"]:
+                sns.pointplot(data=self.df_proc_analisis, x=data["col_escolaridad"], y="Indice_STEM", ax=ax, color="purple")
+                ax.set_title(f"P8: Escolaridad Tutor vs STEM (Spearman rho={data['rho']}, p={data['p_val']})")
+            else:
+                ax.text(0.5, 0.5, "Sin datos de Escolaridad", ha='center')
+
+        plt.tight_layout()
+
+        self.canvas_grafica = FigureCanvasTkAgg(fig, master=self.frame_grafica)
+        self.canvas_grafica.draw()
+        self.canvas_grafica.get_tk_widget().pack(fill="both", expand=True)
 
 
 def main():
