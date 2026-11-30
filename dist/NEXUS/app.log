@@ -1,0 +1,117 @@
+2026-11-21 16:03:12,044 [INFO] Se ha creado un archivo config.json por defecto.
+2026-11-21 16:03:52,588 [INFO] =================================================================
+2026-11-21 16:03:52,589 [INFO] NEXUS AI - MODO VIGILANTE / AUTÓNOMO ACTIVADO (SIN SUPABASE)
+2026-11-21 16:03:52,589 [INFO] Monitoreando la carpeta: 'C:\nexus agente bor\dist\NEXUS\Entrada'
+2026-11-21 16:03:52,589 [INFO] =================================================================
+2026-11-21 16:04:52,612 [INFO] =================================================================
+2026-11-21 16:04:52,613 [INFO] [EVENTO DETECTADO] Nuevo archivo recibido: Respuestas_Encuesta_STEM_300_Alumnos_v3_2026_con_errores.xlsx
+2026-11-21 16:04:52,613 [INFO] =================================================================
+2026-11-21 16:04:52,614 [INFO] [1/5] Leyendo archivo de encuesta...
+2026-11-21 16:04:52,839 [INFO] Registros cargados: 303 filas, 44 columnas.
+2026-11-21 16:04:52,839 [INFO] [2/5] Validando estructura del archivo...
+2026-11-21 16:04:52,839 [INFO] Estructura básica válida.
+2026-11-21 16:04:56,211 [INFO] Reporte de calidad guardado en: C:\nexus agente bor\dist\NEXUS\Salida\2026\Reporte_Calidad_Datos_2026_Respuestas_Encuesta_STEM_300_Alumnos_v3_2026_con_errores.xlsx
+2026-11-21 16:04:56,212 [INFO] Procesando por separado el período 2026: 303 respuestas.
+2026-11-21 16:04:56,213 [INFO] Normalizando y limpiando las respuestas de este año...
+2026-11-21 16:04:56,367 [INFO] Normalización y limpieza completadas.
+2026-11-21 16:04:56,367 [INFO] Calculando estadística e indicadores de 2026...
+2026-11-21 16:04:59,869 [INFO] Indicadores computados correctamente.
+2026-11-21 16:04:59,879 [INFO] Consultando a Gemini para el análisis ejecutivo de 2026...
+2026-11-21 16:05:01,831 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-21 16:05:05,067 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-11-21 16:05:06,072 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-21 16:05:07,241 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-11-21 16:05:09,243 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-21 16:05:11,463 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-11-21 16:05:15,465 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-21 16:06:00,615 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-21 16:06:00,654 [INFO] Guardando los datos procesados de 2026 en: C:\nexus agente bor\dist\NEXUS\Salida\2026
+2026-11-21 16:06:14,438 [INFO] Reporte estadístico con gráficas guardado en: C:\nexus agente bor\dist\NEXUS\Salida\2026\Reporte_Estadistico_Con_Graficas.xlsx
+2026-11-21 16:06:19,096 [INFO] Guía KPI y DAX para Power BI guardada en: C:\nexus agente bor\dist\NEXUS\Salida\2026\Indicadores_KPI_DAX_PowerBI_2026_Respuestas_Encuesta_STEM_300_Alumnos_v3_2026_con_errores.pdf
+2026-11-21 16:06:19,158 [INFO] Memoria local de 2026 actualizada para consultas posteriores.
+2026-11-21 16:06:19,159 [INFO] Salidas de 2026 guardadas en C:\nexus agente bor\dist\NEXUS\Salida\2026.
+2026-11-21 16:06:19,161 [INFO] Archivo original archivado en: C:\nexus agente bor\dist\NEXUS\Historico\Respuestas_Encuesta_STEM_300_Alumnos_v3_2026_con_errores.xlsx
+2026-11-21 16:06:19,161 [INFO] Pipeline completado; cada año se procesó y guardó por separado.
+
+2026-11-21 16:08:05,530 [INFO] Modo vigilante detenido por el usuario.
+2026-11-21 16:08:24,458 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-21 16:08:40,376 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-11-21 16:09:43,827 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-21 16:09:45,349 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-11-21 16:09:59,881 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-21 16:10:01,195 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-11-21 16:19:50,279 [INFO] Configuración cargada exitosamente desde config.json
+2026-11-21 16:24:04,917 [INFO] Configuración cargada exitosamente desde config.json
+2026-11-21 16:30:20,085 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-21 16:30:21,392 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-11-21 16:44:05,755 [INFO] =================================================================
+2026-11-21 16:44:05,756 [INFO] [EVENTO DETECTADO] Nuevo archivo recibido: Respuestas_Encuesta_STEM_300_Alumnos_v3_2026_con_errores.xlsx
+2026-11-21 16:44:05,757 [INFO] =================================================================
+2026-11-21 16:44:05,757 [INFO] [1/5] Leyendo archivo de encuesta...
+2026-11-21 16:44:05,947 [INFO] Registros cargados: 303 filas, 44 columnas.
+2026-11-21 16:44:05,947 [INFO] [2/5] Validando estructura del archivo...
+2026-11-21 16:44:05,947 [INFO] Estructura básica válida.
+2026-11-21 16:44:23,162 [INFO] Reporte de calidad guardado en: C:\nexus agente bor\dist\NEXUS\Salida\2026\Reporte_Calidad_Datos_2026_Respuestas_Encuesta_STEM_300_Alumnos_v3_2026_con_errores.xlsx
+2026-11-21 16:44:23,162 [INFO] Procesando por separado el período 2026: 303 respuestas.
+2026-11-21 16:44:23,162 [INFO] Normalizando y limpiando las respuestas de este año...
+2026-11-21 16:44:23,306 [INFO] Normalización y limpieza completadas.
+2026-11-21 16:44:23,306 [INFO] Calculando estadística e indicadores de 2026...
+2026-11-21 16:44:26,858 [INFO] Indicadores computados correctamente.
+2026-11-21 16:44:26,864 [INFO] Consultando a Gemini para el análisis ejecutivo de 2026...
+2026-11-21 16:44:26,928 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-21 16:44:30,024 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-11-21 16:44:31,028 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-21 16:44:34,223 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-11-21 16:44:36,225 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-21 16:44:39,807 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-11-21 16:44:43,810 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-21 16:46:03,982 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-21 16:46:03,986 [INFO] Guardando los datos procesados de 2026 en: C:\nexus agente bor\dist\NEXUS\Salida\2026
+2026-11-21 16:46:56,475 [INFO] Reporte estadístico con gráficas guardado en: C:\nexus agente bor\dist\NEXUS\Salida\2026\Reporte_Estadistico_Con_Graficas.xlsx
+2026-11-21 16:46:58,809 [INFO] Guía KPI y DAX para Power BI guardada en: C:\nexus agente bor\dist\NEXUS\Salida\2026\Indicadores_KPI_DAX_PowerBI_2026_Respuestas_Encuesta_STEM_300_Alumnos_v3_2026_con_errores.pdf
+2026-11-21 16:46:58,910 [INFO] Memoria local de 2026 actualizada para consultas posteriores.
+2026-11-21 16:46:58,911 [INFO] Salidas de 2026 guardadas en C:\nexus agente bor\dist\NEXUS\Salida\2026.
+2026-11-21 16:46:58,915 [INFO] Archivo original archivado en: C:\nexus agente bor\dist\NEXUS\Historico\Respuestas_Encuesta_STEM_300_Alumnos_v3_2026_con_errores_20261121_164658.xlsx
+2026-11-21 16:46:58,916 [INFO] Pipeline completado; cada año se procesó y guardó por separado.
+
+2026-11-21 16:48:52,224 [INFO] Configuración cargada exitosamente desde config.json
+2026-11-21 16:50:06,311 [INFO] =================================================================
+2026-11-21 16:50:06,312 [INFO] NEXUS AI - MODO VIGILANTE / AUTÓNOMO ACTIVADO (SIN SUPABASE)
+2026-11-21 16:50:06,312 [INFO] Monitoreando la carpeta: 'C:\nexus agente bor\dist\NEXUS\Entrada'
+2026-11-21 16:50:06,312 [INFO] =================================================================
+2026-11-21 16:52:36,374 [INFO] =================================================================
+2026-11-21 16:52:36,374 [INFO] [EVENTO DETECTADO] Nuevo archivo recibido: Respuestas_Encuesta_STEM_300_Alumnos_v3_2026_con_errores.xlsx
+2026-11-21 16:52:36,374 [INFO] =================================================================
+2026-11-21 16:52:36,374 [INFO] [1/5] Leyendo archivo de encuesta...
+2026-11-21 16:52:36,562 [INFO] Registros cargados: 303 filas, 44 columnas.
+2026-11-21 16:52:36,562 [INFO] [2/5] Validando estructura del archivo...
+2026-11-21 16:52:36,562 [INFO] Estructura básica válida.
+2026-11-21 16:52:48,657 [INFO] Reporte de calidad guardado en: C:\nexus agente bor\dist\NEXUS\Salida\2026\Reporte_Calidad_Datos_2026_Respuestas_Encuesta_STEM_300_Alumnos_v3_2026_con_errores.xlsx
+2026-11-21 16:52:48,659 [INFO] Procesando por separado el período 2026: 303 respuestas.
+2026-11-21 16:52:48,660 [INFO] Normalizando y limpiando las respuestas de este año...
+2026-11-21 16:52:48,772 [INFO] Normalización y limpieza completadas.
+2026-11-21 16:52:48,772 [INFO] Calculando estadística e indicadores de 2026...
+2026-11-21 16:52:51,665 [INFO] Indicadores computados correctamente.
+2026-11-21 16:52:51,674 [INFO] Consultando a Gemini para el análisis ejecutivo de 2026...
+2026-11-21 16:52:52,826 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-21 16:53:01,956 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-21 16:53:01,982 [INFO] Guardando los datos procesados de 2026 en: C:\nexus agente bor\dist\NEXUS\Salida\2026
+2026-11-21 16:54:40,389 [INFO] Reporte estadístico con gráficas guardado en: C:\nexus agente bor\dist\NEXUS\Salida\2026\Reporte_Estadistico_Con_Graficas.xlsx
+2026-11-21 16:54:44,158 [INFO] Guía KPI y DAX para Power BI guardada en: C:\nexus agente bor\dist\NEXUS\Salida\2026\Indicadores_KPI_DAX_PowerBI_2026_Respuestas_Encuesta_STEM_300_Alumnos_v3_2026_con_errores.pdf
+2026-11-21 16:54:44,222 [INFO] Memoria local de 2026 actualizada para consultas posteriores.
+2026-11-21 16:54:44,222 [INFO] Salidas de 2026 guardadas en C:\nexus agente bor\dist\NEXUS\Salida\2026.
+2026-11-21 16:54:44,228 [INFO] Archivo original archivado en: C:\nexus agente bor\dist\NEXUS\Historico\Respuestas_Encuesta_STEM_300_Alumnos_v3_2026_con_errores_20261121_165444.xlsx
+2026-11-21 16:54:44,228 [INFO] Pipeline completado; cada año se procesó y guardó por separado.
+
+2026-11-21 16:55:12,543 [INFO] Modo vigilante detenido por el usuario.
+2026-11-21 17:13:48,649 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-21 17:13:49,661 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-11-21 17:15:45,027 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-21 17:15:46,109 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-11-21 17:17:18,042 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-21 17:17:18,955 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-11-21 17:26:20,274 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-21 17:26:26,737 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-11-23 15:43:39,718 [INFO] Configuración cargada exitosamente desde config.json
+2026-11-23 15:43:54,367 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-23 15:43:55,373 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"

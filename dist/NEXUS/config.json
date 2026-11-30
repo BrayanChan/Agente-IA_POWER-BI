@@ -1,0 +1,14 @@
+{
+    "carpetas": {
+        "entrada": "Entrada",
+        "salida": "Salida",
+        "historico": "Historico"
+    },
+    "archivos": {
+        "maestro_datos": "Respuestas_Encuesta_STEM_PROCESADO.xlsx",
+        "reporte_graficas": "Reporte_Estadistico_Con_Graficas.xlsx"
+    },
+    "sistema": {
+        "intervalo_vigilancia_seg": 3
+    }
+}

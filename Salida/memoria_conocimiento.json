@@ -1,0 +1,1526 @@
+{
+  "version": 1,
+  "periodos": {
+    "2026": {
+      "periodo": "2026",
+      "archivo_origen": "Respuestas_Encuesta_STEM_300_Alumnos_v3_2026_con_errores.xlsx",
+      "actualizado_utc": "2026-11-19T22:47:09.834408+00:00",
+      "respuestas": 303,
+      "analisis_ejecutivo": "### Lectura NEXUS del período 2026\n**Respuestas analizadas:** 303.\n**Índice Tecnología:** 4.12/5.\n**Índice STEM:** 4.24/5.\n**Índice Visión personal:** 4.43/5.\n**Distribución STEM:** 82.2% alcanza 4/5 o más; 0.0% queda por debajo de 3/5.\n**Dificultad más reportada:** ECONOMICO, 152 respuestas (50.2% de las que especificaron un factor).\n**Visión personal baja (<3/5):** 1.0% de respuestas válidas.\n**Ítem STEM más alto:** Igualdad de género en STEM (4.66/5). **Más bajo:** Participación en divulgación científica (3.47/5).\n**Asociación Tecnología y STEM:** rho=-0.015, p=0.7926; sin evidencia estadística suficiente (p>=0.05). La asociación no demuestra causalidad.\n**Asociación Apoyo familiar y visión personal:** rho=-0.092, p=0.1119; sin evidencia estadística suficiente (p>=0.05). La asociación no demuestra causalidad.\n**Comparación por semestre (Kruskal-Wallis):** H=2.418, p=0.9332; no se detectaron diferencias suficientes entre semestres.\n**Señal del modelo neuronal:** mayor sensibilidad para [T5.1] Visualización estudiando universidad (14.5% de importancia relativa). No representa un efecto causal ni una prueba de rendimiento en datos nuevos.\n### Siguientes revisiones sugeridas\n- Tomar ECONOMICO como tema prioritario para revisión con el área responsable; la encuesta identifica una necesidad, no evalúa una intervención.\n- Explorar qué experiencias ayudan en 'Igualdad de género en STEM' y si pueden orientar actividades relacionadas con 'Participación en divulgación científica'.",
+      "variables": {
+        "Edad": {
+          "tipo": "numerica",
+          "n": 298,
+          "media": 20.3054,
+          "mediana": 18.0,
+          "minimo": 12.0,
+          "maximo": 99.0,
+          "frecuencias": [
+            {
+              "valor": 12.0,
+              "n": 5
+            },
+            {
+              "valor": 17.0,
+              "n": 37
+            },
+            {
+              "valor": 18.0,
+              "n": 108
+            },
+            {
+              "valor": 19.0,
+              "n": 61
+            },
+            {
+              "valor": 20.0,
+              "n": 32
+            },
+            {
+              "valor": 21.0,
+              "n": 17
+            },
+            {
+              "valor": 22.0,
+              "n": 11
+            },
+            {
+              "valor": 23.0,
+              "n": 6
+            },
+            {
+              "valor": 24.0,
+              "n": 13
+            },
+            {
+              "valor": 25.0,
+              "n": 3
+            },
+            {
+              "valor": 99.0,
+              "n": 5
+            }
+          ]
+        },
+        "Género": {
+          "tipo": "categorica",
+          "n": 303,
+          "categorias_distintas": 3,
+          "frecuencias": [
+            {
+              "valor": "FEMENINO",
+              "n": 168
+            },
+            {
+              "valor": "MASCULINO",
+              "n": 125
+            },
+            {
+              "valor": "PREFIERO NO ESPECIFICAR",
+              "n": 10
+            }
+          ]
+        },
+        "Entidad Federativa": {
+          "tipo": "categorica",
+          "n": 303,
+          "categorias_distintas": 1,
+          "frecuencias": [
+            {
+              "valor": "YUCATAN",
+              "n": 303
+            }
+          ]
+        },
+        "Municipio": {
+          "tipo": "categorica",
+          "n": 303,
+          "categorias_distintas": 12,
+          "frecuencias": [
+            {
+              "valor": "HUNUCMA",
+              "n": 37
+            },
+            {
+              "valor": "TIZIMIN",
+              "n": 31
+            },
+            {
+              "valor": "TICUL",
+              "n": 30
+            },
+            {
+              "valor": "UMAN",
+              "n": 28
+            },
+            {
+              "valor": "MOTUL",
+              "n": 26
+            },
+            {
+              "valor": "IZAMAL",
+              "n": 23
+            },
+            {
+              "valor": "PROGRESO",
+              "n": 22
+            },
+            {
+              "valor": "OXKUTZCAB",
+              "n": 22
+            },
+            {
+              "valor": "VALLADOLID",
+              "n": 22
+            },
+            {
+              "valor": "MERIDA",
+              "n": 21
+            },
+            {
+              "valor": "KANASIN",
+              "n": 21
+            },
+            {
+              "valor": "CONKAL",
+              "n": 20
+            }
+          ]
+        },
+        "Clave entidad": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 31.0,
+          "mediana": 31.0,
+          "minimo": 31.0,
+          "maximo": 31.0,
+          "frecuencias": [
+            {
+              "valor": 31.0,
+              "n": 303
+            }
+          ]
+        },
+        "Entidad normalizada": {
+          "tipo": "categorica",
+          "n": 303,
+          "categorias_distintas": 1,
+          "frecuencias": [
+            {
+              "valor": "YUCATÁN",
+              "n": 303
+            }
+          ]
+        },
+        "Clave municipio": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 62.4917,
+          "mediana": 56.0,
+          "minimo": 13.0,
+          "maximo": 100.0,
+          "frecuencias": [
+            {
+              "valor": 13.0,
+              "n": 20
+            },
+            {
+              "valor": 38.0,
+              "n": 37
+            },
+            {
+              "valor": 40.0,
+              "n": 23
+            },
+            {
+              "valor": 41.0,
+              "n": 21
+            },
+            {
+              "valor": 50.0,
+              "n": 21
+            },
+            {
+              "valor": 52.0,
+              "n": 26
+            },
+            {
+              "valor": 56.0,
+              "n": 22
+            },
+            {
+              "valor": 59.0,
+              "n": 22
+            },
+            {
+              "valor": 89.0,
+              "n": 30
+            },
+            {
+              "valor": 94.0,
+              "n": 31
+            },
+            {
+              "valor": 99.0,
+              "n": 28
+            },
+            {
+              "valor": 100.0,
+              "n": 22
+            }
+          ]
+        },
+        "Municipio normalizado": {
+          "tipo": "categorica",
+          "n": 303,
+          "categorias_distintas": 12,
+          "frecuencias": [
+            {
+              "valor": "HUNUCMÁ",
+              "n": 37
+            },
+            {
+              "valor": "TIZIMÍN",
+              "n": 31
+            },
+            {
+              "valor": "TICUL",
+              "n": 30
+            },
+            {
+              "valor": "UMÁN",
+              "n": 28
+            },
+            {
+              "valor": "MOTUL",
+              "n": 26
+            },
+            {
+              "valor": "IZAMAL",
+              "n": 23
+            },
+            {
+              "valor": "PROGRESO",
+              "n": 22
+            },
+            {
+              "valor": "OXKUTZCAB",
+              "n": 22
+            },
+            {
+              "valor": "VALLADOLID",
+              "n": 22
+            },
+            {
+              "valor": "MÉRIDA",
+              "n": 21
+            },
+            {
+              "valor": "KANASÍN",
+              "n": 21
+            },
+            {
+              "valor": "CONKAL",
+              "n": 20
+            }
+          ]
+        },
+        "Estado": {
+          "tipo": "categorica",
+          "n": 303,
+          "categorias_distintas": 1,
+          "frecuencias": [
+            {
+              "valor": "VÁLIDO",
+              "n": 303
+            }
+          ]
+        },
+        "Comisaría / Localidad": {
+          "tipo": "categorica",
+          "n": 303,
+          "categorias_distintas": 15,
+          "frecuencias": [
+            {
+              "valor": "CABECERA MUNICIPAL",
+              "n": 158
+            },
+            {
+              "valor": "HUNUCMA CENTRO",
+              "n": 21
+            },
+            {
+              "valor": "UMAN CENTRO",
+              "n": 17
+            },
+            {
+              "valor": "SISAL",
+              "n": 16
+            },
+            {
+              "valor": "CONKAL CENTRO",
+              "n": 13
+            },
+            {
+              "valor": "SAN ANTONIO KAUA",
+              "n": 12
+            },
+            {
+              "valor": "PROGRESO CENTRO",
+              "n": 12
+            },
+            {
+              "valor": "ITZINCAB",
+              "n": 11
+            },
+            {
+              "valor": "CHICXULUB PUERTO",
+              "n": 10
+            },
+            {
+              "valor": "KANASIN CENTRO",
+              "n": 9
+            },
+            {
+              "valor": "CHOLUL",
+              "n": 7
+            },
+            {
+              "valor": "XCUYUN",
+              "n": 7
+            },
+            {
+              "valor": "CAUCEL",
+              "n": 6
+            },
+            {
+              "valor": "KOMCHEN",
+              "n": 3
+            },
+            {
+              "valor": "CHABLEKAL",
+              "n": 1
+            }
+          ]
+        },
+        "Bachillerato de Procedencia": {
+          "tipo": "categorica",
+          "n": 303,
+          "categorias_distintas": 10,
+          "frecuencias": [
+            {
+              "valor": "PREPARATORIA DOS UADY",
+              "n": 38
+            },
+            {
+              "valor": "COBAY PLANTEL PROGRESO",
+              "n": 33
+            },
+            {
+              "valor": "COBAY PLANTEL CHENKU",
+              "n": 32
+            },
+            {
+              "valor": "CBTIS NO. 120",
+              "n": 32
+            },
+            {
+              "valor": "PREPARATORIA UNO UADY",
+              "n": 31
+            },
+            {
+              "valor": "CECYTEY PLANTEL HUNUCMA",
+              "n": 30
+            },
+            {
+              "valor": "COBAY PLANTEL XOCLAN",
+              "n": 30
+            },
+            {
+              "valor": "CBTIS NO. 95",
+              "n": 29
+            },
+            {
+              "valor": "CBTA NO. 13 (CONKAL)",
+              "n": 28
+            },
+            {
+              "valor": "TELEBACHILLERATO COMUNITARIO",
+              "n": 20
+            }
+          ]
+        },
+        "Subsistema_Bachillerato": {
+          "tipo": "categorica",
+          "n": 303,
+          "categorias_distintas": 4,
+          "frecuencias": [
+            {
+              "valor": "EDUCACIÓN TÉCNICA",
+              "n": 119
+            },
+            {
+              "valor": "COLEGIO DE BACHILLERES",
+              "n": 95
+            },
+            {
+              "valor": "PREPARATORIA UNIVERSITARIA",
+              "n": 69
+            },
+            {
+              "valor": "TELEBACHILLERATO",
+              "n": 20
+            }
+          ]
+        },
+        "Semestre": {
+          "tipo": "numerica",
+          "n": 291,
+          "media": 2.3127,
+          "mediana": 2.0,
+          "minimo": 1.0,
+          "maximo": 6.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 125
+            },
+            {
+              "valor": 2.0,
+              "n": 66
+            },
+            {
+              "valor": 3.0,
+              "n": 37
+            },
+            {
+              "valor": 4.0,
+              "n": 28
+            },
+            {
+              "valor": 5.0,
+              "n": 17
+            },
+            {
+              "valor": 6.0,
+              "n": 18
+            }
+          ]
+        },
+        "Especialidad / Capacitación": {
+          "tipo": "categorica",
+          "n": 303,
+          "categorias_distintas": 8,
+          "frecuencias": [
+            {
+              "valor": "CONTABILIDAD",
+              "n": 45
+            },
+            {
+              "valor": "ADMINISTRACIÓN",
+              "n": 41
+            },
+            {
+              "valor": "PROGRAMACIÓN",
+              "n": 41
+            },
+            {
+              "valor": "OFIMATÍCA",
+              "n": 41
+            },
+            {
+              "valor": "SOPORTE Y MANTENIMIENTO DE EQUIPO DE CÓMPUTO",
+              "n": 40
+            },
+            {
+              "valor": "FORMACIÓN GENERAL (BACHILLERATO GENERAL)",
+              "n": 35
+            },
+            {
+              "valor": "AGROPECUARIA",
+              "n": 32
+            },
+            {
+              "valor": "ELECTRICIDAD",
+              "n": 28
+            }
+          ]
+        },
+        "¿Habla Lengua Indígena?": {
+          "tipo": "categorica",
+          "n": 303,
+          "categorias_distintas": 2,
+          "frecuencias": [
+            {
+              "valor": "NO",
+              "n": 229
+            },
+            {
+              "valor": "SI",
+              "n": 74
+            }
+          ]
+        },
+        "Lengua Indígena": {
+          "tipo": "categorica",
+          "n": 303,
+          "categorias_distintas": 2,
+          "frecuencias": [
+            {
+              "valor": "NINGUNA",
+              "n": 229
+            },
+            {
+              "valor": "MAYA",
+              "n": 74
+            }
+          ]
+        },
+        "[T1.1] Acceso a computadora/laptop": {
+          "tipo": "numerica",
+          "n": 299,
+          "media": 4.2341,
+          "mediana": 4.0,
+          "minimo": -1.0,
+          "maximo": 10.0,
+          "frecuencias": [
+            {
+              "valor": -1.0,
+              "n": 3
+            },
+            {
+              "valor": 1.0,
+              "n": 3
+            },
+            {
+              "valor": 2.0,
+              "n": 16
+            },
+            {
+              "valor": 3.0,
+              "n": 29
+            },
+            {
+              "valor": 4.0,
+              "n": 108
+            },
+            {
+              "valor": 5.0,
+              "n": 137
+            },
+            {
+              "valor": 10.0,
+              "n": 3
+            }
+          ]
+        },
+        "[T1.2] Internet estable en casa": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 3.8614,
+          "mediana": 4.0,
+          "minimo": 1.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 21
+            },
+            {
+              "valor": 2.0,
+              "n": 28
+            },
+            {
+              "valor": 3.0,
+              "n": 36
+            },
+            {
+              "valor": 4.0,
+              "n": 105
+            },
+            {
+              "valor": 5.0,
+              "n": 113
+            }
+          ]
+        },
+        "[T1.4] Cómodo/a con plataformas digitales": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 4.0264,
+          "mediana": 4.0,
+          "minimo": 1.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 9
+            },
+            {
+              "valor": 2.0,
+              "n": 22
+            },
+            {
+              "valor": 3.0,
+              "n": 43
+            },
+            {
+              "valor": 4.0,
+              "n": 107
+            },
+            {
+              "valor": 5.0,
+              "n": 122
+            }
+          ]
+        },
+        "[T1.5] Uso de apps para aprender": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 4.4224,
+          "mediana": 5.0,
+          "minimo": 1.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 4
+            },
+            {
+              "valor": 2.0,
+              "n": 7
+            },
+            {
+              "valor": 3.0,
+              "n": 32
+            },
+            {
+              "valor": 4.0,
+              "n": 74
+            },
+            {
+              "valor": 5.0,
+              "n": 186
+            }
+          ]
+        },
+        "[T1.6] Interés en aprender nuevas tecnologías": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 4.5479,
+          "mediana": 5.0,
+          "minimo": 2.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 2.0,
+              "n": 7
+            },
+            {
+              "valor": 3.0,
+              "n": 22
+            },
+            {
+              "valor": 4.0,
+              "n": 72
+            },
+            {
+              "valor": 5.0,
+              "n": 202
+            }
+          ]
+        },
+        "[T1.7] Conexión estable en el instituto": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 3.6172,
+          "mediana": 4.0,
+          "minimo": 1.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 19
+            },
+            {
+              "valor": 2.0,
+              "n": 38
+            },
+            {
+              "valor": 3.0,
+              "n": 58
+            },
+            {
+              "valor": 4.0,
+              "n": 113
+            },
+            {
+              "valor": 5.0,
+              "n": 75
+            }
+          ]
+        },
+        "[T2.1] Apoyo familiar en estudios": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 4.2871,
+          "mediana": 5.0,
+          "minimo": 1.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 11
+            },
+            {
+              "valor": 2.0,
+              "n": 11
+            },
+            {
+              "valor": 3.0,
+              "n": 27
+            },
+            {
+              "valor": 4.0,
+              "n": 85
+            },
+            {
+              "valor": 5.0,
+              "n": 169
+            }
+          ]
+        },
+        "[T2.2] Trabaja fuera del horario escolar": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 3.264,
+          "mediana": 3.0,
+          "minimo": 1.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 29
+            },
+            {
+              "valor": 2.0,
+              "n": 58
+            },
+            {
+              "valor": 3.0,
+              "n": 79
+            },
+            {
+              "valor": 4.0,
+              "n": 78
+            },
+            {
+              "valor": 5.0,
+              "n": 59
+            }
+          ]
+        },
+        "[T2.3] Condiciones adecuadas para carrera": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 4.1815,
+          "mediana": 4.0,
+          "minimo": 1.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 5
+            },
+            {
+              "valor": 2.0,
+              "n": 17
+            },
+            {
+              "valor": 3.0,
+              "n": 25
+            },
+            {
+              "valor": 4.0,
+              "n": 127
+            },
+            {
+              "valor": 5.0,
+              "n": 129
+            }
+          ]
+        },
+        "Factor de mayor dificultad para continuidad": {
+          "tipo": "categorica",
+          "n": 303,
+          "categorias_distintas": 7,
+          "frecuencias": [
+            {
+              "valor": "ECONOMICO",
+              "n": 152
+            },
+            {
+              "valor": "NINGUNO",
+              "n": 39
+            },
+            {
+              "valor": "FALTA DE MOTIVACION",
+              "n": 38
+            },
+            {
+              "valor": "FAMILIAR",
+              "n": 35
+            },
+            {
+              "valor": "AUTOGESTION",
+              "n": 33
+            },
+            {
+              "valor": "NO ESPECIFICADO",
+              "n": 3
+            },
+            {
+              "valor": "XYZ123",
+              "n": 3
+            }
+          ]
+        },
+        "[T3.1] Interés en carrera STEM": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 4.2706,
+          "mediana": 5.0,
+          "minimo": 1.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 11
+            },
+            {
+              "valor": 2.0,
+              "n": 11
+            },
+            {
+              "valor": 3.0,
+              "n": 32
+            },
+            {
+              "valor": 4.0,
+              "n": 80
+            },
+            {
+              "valor": 5.0,
+              "n": 169
+            }
+          ]
+        },
+        "[T3.2] Igualdad de género en STEM": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 4.6634,
+          "mediana": 5.0,
+          "minimo": 1.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 2
+            },
+            {
+              "valor": 2.0,
+              "n": 6
+            },
+            {
+              "valor": 3.0,
+              "n": 19
+            },
+            {
+              "valor": 4.0,
+              "n": 38
+            },
+            {
+              "valor": 5.0,
+              "n": 238
+            }
+          ]
+        },
+        "[T3.3] Interés en conocer más sobre STEM": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 4.4422,
+          "mediana": 5.0,
+          "minimo": 1.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 2
+            },
+            {
+              "valor": 2.0,
+              "n": 10
+            },
+            {
+              "valor": 3.0,
+              "n": 26
+            },
+            {
+              "valor": 4.0,
+              "n": 79
+            },
+            {
+              "valor": 5.0,
+              "n": 186
+            }
+          ]
+        },
+        "[T3.4] Participación en divulgación científica": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 3.4686,
+          "mediana": 4.0,
+          "minimo": 1.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 27
+            },
+            {
+              "valor": 2.0,
+              "n": 48
+            },
+            {
+              "valor": 3.0,
+              "n": 73
+            },
+            {
+              "valor": 4.0,
+              "n": 66
+            },
+            {
+              "valor": 5.0,
+              "n": 89
+            }
+          ]
+        },
+        "[T3.5] Habilidades de resolución y lógica": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 4.165,
+          "mediana": 4.0,
+          "minimo": 1.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 7
+            },
+            {
+              "valor": 2.0,
+              "n": 17
+            },
+            {
+              "valor": 3.0,
+              "n": 40
+            },
+            {
+              "valor": 4.0,
+              "n": 94
+            },
+            {
+              "valor": 5.0,
+              "n": 145
+            }
+          ]
+        },
+        "[T3.6] Interés en orientación vocacional": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 4.2343,
+          "mediana": 5.0,
+          "minimo": 1.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 11
+            },
+            {
+              "valor": 2.0,
+              "n": 12
+            },
+            {
+              "valor": 3.0,
+              "n": 35
+            },
+            {
+              "valor": 4.0,
+              "n": 82
+            },
+            {
+              "valor": 5.0,
+              "n": 163
+            }
+          ]
+        },
+        "[T3.7] Interés en mentoría femenina STEM": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 4.1485,
+          "mediana": 5.0,
+          "minimo": 1.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 14
+            },
+            {
+              "valor": 2.0,
+              "n": 11
+            },
+            {
+              "valor": 3.0,
+              "n": 49
+            },
+            {
+              "valor": 4.0,
+              "n": 71
+            },
+            {
+              "valor": 5.0,
+              "n": 158
+            }
+          ]
+        },
+        "[T3.8] Deseo de reforzar habilidades STEM": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 4.5017,
+          "mediana": 5.0,
+          "minimo": 1.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 2
+            },
+            {
+              "valor": 2.0,
+              "n": 5
+            },
+            {
+              "valor": 3.0,
+              "n": 18
+            },
+            {
+              "valor": 4.0,
+              "n": 92
+            },
+            {
+              "valor": 5.0,
+              "n": 186
+            }
+          ]
+        },
+        "[T4.1] Necesidad de orientación en organización": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 4.066,
+          "mediana": 4.0,
+          "minimo": 1.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 9
+            },
+            {
+              "valor": 2.0,
+              "n": 21
+            },
+            {
+              "valor": 3.0,
+              "n": 47
+            },
+            {
+              "valor": 4.0,
+              "n": 90
+            },
+            {
+              "valor": 5.0,
+              "n": 136
+            }
+          ]
+        },
+        "[T4.2] Necesidad de mejorar habilidades digitales": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 3.9538,
+          "mediana": 4.0,
+          "minimo": 1.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 14
+            },
+            {
+              "valor": 2.0,
+              "n": 26
+            },
+            {
+              "valor": 3.0,
+              "n": 40
+            },
+            {
+              "valor": 4.0,
+              "n": 103
+            },
+            {
+              "valor": 5.0,
+              "n": 120
+            }
+          ]
+        },
+        "[T4.3] Importancia de espacios seguros": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 4.495,
+          "mediana": 5.0,
+          "minimo": 1.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 5
+            },
+            {
+              "valor": 2.0,
+              "n": 3
+            },
+            {
+              "valor": 3.0,
+              "n": 24
+            },
+            {
+              "valor": 4.0,
+              "n": 76
+            },
+            {
+              "valor": 5.0,
+              "n": 195
+            }
+          ]
+        },
+        "[T5.1] Visualización estudiando universidad": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 4.6667,
+          "mediana": 5.0,
+          "minimo": 1.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 3
+            },
+            {
+              "valor": 2.0,
+              "n": 5
+            },
+            {
+              "valor": 3.0,
+              "n": 11
+            },
+            {
+              "valor": 4.0,
+              "n": 52
+            },
+            {
+              "valor": 5.0,
+              "n": 232
+            }
+          ]
+        },
+        "[T5.2] Impulso familiar para metas": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 4.3795,
+          "mediana": 5.0,
+          "minimo": 1.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 8
+            },
+            {
+              "valor": 2.0,
+              "n": 6
+            },
+            {
+              "valor": 3.0,
+              "n": 29
+            },
+            {
+              "valor": 4.0,
+              "n": 80
+            },
+            {
+              "valor": 5.0,
+              "n": 180
+            }
+          ]
+        },
+        "[T5.3] Futura profesionista en STEM": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 4.2409,
+          "mediana": 4.0,
+          "minimo": 1.0,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 6
+            },
+            {
+              "valor": 2.0,
+              "n": 10
+            },
+            {
+              "valor": 3.0,
+              "n": 36
+            },
+            {
+              "valor": 4.0,
+              "n": 104
+            },
+            {
+              "valor": 5.0,
+              "n": 147
+            }
+          ]
+        },
+        "[T6.1] Escolaridad de la Madre/Tutora": {
+          "tipo": "categorica",
+          "n": 303,
+          "categorias_distintas": 8,
+          "frecuencias": [
+            {
+              "valor": "SECUNDARIA",
+              "n": 87
+            },
+            {
+              "valor": "BACHILLERATO",
+              "n": 84
+            },
+            {
+              "valor": "PRIMARIA",
+              "n": 59
+            },
+            {
+              "valor": "LICENCIATURA",
+              "n": 48
+            },
+            {
+              "valor": "NO SE",
+              "n": 10
+            },
+            {
+              "valor": "MAESTRIA",
+              "n": 7
+            },
+            {
+              "valor": "NINGUNO",
+              "n": 5
+            },
+            {
+              "valor": "DOCTORADO",
+              "n": 3
+            }
+          ]
+        },
+        "[T6.2] Ocupación de la Madre/Tutora": {
+          "tipo": "categorica",
+          "n": 303,
+          "categorias_distintas": 6,
+          "frecuencias": [
+            {
+              "valor": "AMA DE CASA",
+              "n": 129
+            },
+            {
+              "valor": "EMPLEADA",
+              "n": 77
+            },
+            {
+              "valor": "EMPRENDEDORA",
+              "n": 47
+            },
+            {
+              "valor": "PROFESIONAL (CON TITULO UNIVERSITARIO O TECNICO)",
+              "n": 29
+            },
+            {
+              "valor": "OFICIO (CARPINTERIA, ALBANILERIA, MECANICA, ETC.)",
+              "n": 13
+            },
+            {
+              "valor": "NO ESPECIFICADO",
+              "n": 8
+            }
+          ]
+        },
+        "[T6.3] Escolaridad del Padre/Tutor": {
+          "tipo": "categorica",
+          "n": 303,
+          "categorias_distintas": 8,
+          "frecuencias": [
+            {
+              "valor": "BACHILLERATO",
+              "n": 90
+            },
+            {
+              "valor": "SECUNDARIA",
+              "n": 89
+            },
+            {
+              "valor": "PRIMARIA",
+              "n": 51
+            },
+            {
+              "valor": "LICENCIATURA",
+              "n": 37
+            },
+            {
+              "valor": "NO SE",
+              "n": 15
+            },
+            {
+              "valor": "NINGUNO",
+              "n": 9
+            },
+            {
+              "valor": "MAESTRIA",
+              "n": 8
+            },
+            {
+              "valor": "DOCTORADO",
+              "n": 4
+            }
+          ]
+        },
+        "[T6.4] Ocupación del Padre/Tutor": {
+          "tipo": "categorica",
+          "n": 303,
+          "categorias_distintas": 6,
+          "frecuencias": [
+            {
+              "valor": "EMPLEADO",
+              "n": 122
+            },
+            {
+              "valor": "OFICIO (CARPINTERO, ALBANIL, MECANICO, ETC.)",
+              "n": 79
+            },
+            {
+              "valor": "EMPRENDEDOR",
+              "n": 50
+            },
+            {
+              "valor": "PROFESIONAL (CON TITULO UNIVERSITARIO O TECNICO)",
+              "n": 31
+            },
+            {
+              "valor": "NO ESPECIFICADO",
+              "n": 12
+            },
+            {
+              "valor": "LABORES DOMESTICAS",
+              "n": 9
+            }
+          ]
+        },
+        "Indice_Tecnologia": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 4.1177,
+          "mediana": 4.1429,
+          "minimo": 2.5714,
+          "maximo": 5.4286
+        },
+        "Indice_STEM": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 4.2368,
+          "mediana": 4.25,
+          "minimo": 3.125,
+          "maximo": 4.875
+        },
+        "Indice_Vision": {
+          "tipo": "numerica",
+          "n": 303,
+          "media": 4.429,
+          "mediana": 4.6667,
+          "minimo": 2.6667,
+          "maximo": 5.0,
+          "frecuencias": [
+            {
+              "valor": 2.6666666666666665,
+              "n": 3
+            },
+            {
+              "valor": 3.0,
+              "n": 4
+            },
+            {
+              "valor": 3.3333333333333335,
+              "n": 12
+            },
+            {
+              "valor": 3.6666666666666665,
+              "n": 18
+            },
+            {
+              "valor": 4.0,
+              "n": 41
+            },
+            {
+              "valor": 4.333333333333333,
+              "n": 62
+            },
+            {
+              "valor": 4.666666666666667,
+              "n": 95
+            },
+            {
+              "valor": 5.0,
+              "n": 68
+            }
+          ]
+        },
+        "Escolaridad_Max_Padres_Num": {
+          "tipo": "numerica",
+          "n": 302,
+          "media": 2.947,
+          "mediana": 3.0,
+          "minimo": 1.0,
+          "maximo": 6.0,
+          "frecuencias": [
+            {
+              "valor": 1.0,
+              "n": 19
+            },
+            {
+              "valor": 2.0,
+              "n": 79
+            },
+            {
+              "valor": 3.0,
+              "n": 117
+            },
+            {
+              "valor": 4.0,
+              "n": 80
+            },
+            {
+              "valor": 6.0,
+              "n": 7
+            }
+          ]
+        },
+        "Escolaridad_Max_Padres": {
+          "tipo": "categorica",
+          "n": 302,
+          "categorias_distintas": 5,
+          "frecuencias": [
+            {
+              "valor": "Bachillerato",
+              "n": 117
+            },
+            {
+              "valor": "Licenciatura",
+              "n": 80
+            },
+            {
+              "valor": "Secundaria",
+              "n": 79
+            },
+            {
+              "valor": "Primaria",
+              "n": 19
+            },
+            {
+              "valor": "Doctorado",
+              "n": 7
+            }
+          ]
+        }
+      }
+    }
+  }
+}
