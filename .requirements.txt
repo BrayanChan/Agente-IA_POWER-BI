@@ -1,2 +1,5 @@
+streamlit
 pandas
 openpyxl
+langchain-google-genai
+langchain-core

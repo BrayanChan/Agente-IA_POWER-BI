@@ -35,3 +35,12 @@ def obtener_primeros_registros(df, cantidad=5):
     listos para mostrarse en una tabla.
     """
     return df.head(cantidad)
+
+def explorar_datos(df):
+    """
+    Función principal de exploración requerida por el paquete Procesamiento.
+    Retorna una tupla con el texto descriptivo y la vista previa de los datos.
+    """
+    resumen_txt = texto_resumen_exploratorio(df)
+    primeros_df = obtener_primeros_registros(df)
+    return resumen_txt, primeros_df

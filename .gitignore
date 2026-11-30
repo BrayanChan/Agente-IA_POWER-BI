@@ -14,3 +14,15 @@ Salida/*
 
 .vscode/
 .idea/
+
+# Archivos locales y artefactos generados
+/build/
+/dist/
+*.log
+memoria_*.jsonl
+/Entrada/**
+!/Entrada/.gitkeep
+/Historico/**
+!/Historico/.gitkeep
+/Salida/**
+!/Salida/.gitkeep

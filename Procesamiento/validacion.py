@@ -24,35 +24,30 @@ REGLAS_VALIDACION = {
         "tipo_esperado": "int",
         "rango": (17, 25),
     },
+    "Lengua indígena especificada": {
+        "tipo_esperado": "texto",
+        "opciones": ["MAYA", "CH'OL", "TZELTAL", "ZAPOTECO", "NÁHUATL", "MIXTECO", "NINGUNA"],
+    },
+    "Semestre": {
+        "tipo_esperado": "int",
+        "rango": (1, 6),
+    },
     "Correo electrónico institucional": {
         "tipo_esperado": "texto",
-        "patron": r"^[^@\s]+@([a-zA-Z0-9-]+\.)*tecnm\.mx$",
+        "patron": r"^[^@\s]+@conkal\.tecnm\.mx$",
     },
     "Correo electrónico personal": {
         "tipo_esperado": "texto",
         "patron": r"^[^@\s]+@gmail\.com$",
     },
-    "Si tu respuesta fue si, indica cual:": {
-    "tipo_esperado": "texto",
-    "opciones": ["Maya", "Ch'ol", "Tzeltal", "Zapoteco", "Nahuatl", "Mixteco", "Ninguna"]
-    },
-
-    "Semestre": {
-        "tipo_esperado": "int",
-        "rango": (1, 6),  # O el rango válido que aplique a tu institución
-    },
-    
-
-    
-    "1. ¿Qué factor consideras que puede dificultar más tu continuidad en "
-    "estudios profesionales? (elige solo uno)\n": {
+    "1. ¿Qué factor consideras que puede dificultar más tu continuidad en estudios profesionales? (elige solo uno)\n": {
         "tipo_esperado": "texto",
         "opciones": [
-            "Autogestión",
-            "Económico",
-            "Falta de motivación",
-            "Familiar",
-            "Ninguno",
+            "AUTOGESTIÓN",
+            "ECONÓMICO",
+            "FALTA DE MOTIVACIÓN",
+            "FAMILIAR",
+            "NINGUNO",
         ],
     },
 }
@@ -128,8 +123,8 @@ def detectar_duplicados(df):
 def detectar_tipo_incorrecto(df):
     resultados = {}
     columnas_numericas = []
-    if "Edad:" in df.columns:
-        columnas_numericas.append("Edad:")
+    if "Edad" in df.columns:
+        columnas_numericas.append("Edad")
     columnas_numericas += identificar_columnas_likert(df)
 
     for col in columnas_numericas:
@@ -228,3 +223,11 @@ def resumen_likert(df):
             "distribución": distribucion,
         }
     return resumen
+
+def validar_estructura(df):
+    """Valida que la estructura básica del DataFrame cumpla con los requisitos mínimos."""
+    if df is None or df.empty:
+        raise ValueError("❌ [ERROR] El archivo de datos está vacío o no se pudo leer correctamente.")
+    
+    # Opcional: puedes verificar que existan columnas clave o simplemente retornar True
+    return True

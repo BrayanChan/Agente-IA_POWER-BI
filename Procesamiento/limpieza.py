@@ -34,3 +34,17 @@ def extraer_edad_de_texto(valor):
         return None
     coincidencia = re.search(r"\d+", str(valor))
     return int(coincidencia.group()) if coincidencia else None
+
+def limpiar_datos(df):
+    """Función principal de limpieza que homogeneiza textos y limpia registros vacíos."""
+    if df is None:
+        return None
+    df_limpio = df.copy()
+    
+    # Aplicar la homogeneización en mayúsculas que ya tienes definida
+    df_limpio = homogeneizar_textos_mayusculas(df_limpio)
+    
+    # Eliminar filas que estén completamente vacías si las hay
+    df_limpio = df_limpio.dropna(how="all")
+    
+    return df_limpio

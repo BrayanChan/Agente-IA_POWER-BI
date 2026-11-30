@@ -1,0 +1,11 @@
+matplotlib
+numpy
+openpyxl
+pandas
+scipy
+seaborn
+thefuzz
+torch
+xlrd
+google-genai
+rich

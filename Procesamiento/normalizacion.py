@@ -2,7 +2,7 @@
 Módulo: Normalización de Datos
 Encuesta para diseño del agente de IA (nivel medio superior)
 Incluye normalización geoestadística basada en el catálogo oficial del INEGI
-y corrección difusa (Fuzzy Matching) de especialidades.
+y corrección difusa (Fuzzy Matching) de especialidades y lenguas indígenas.
 """
 
 import re
@@ -10,6 +10,8 @@ import unicodedata
 import os
 import pandas as pd
 from thefuzz import process
+
+
 
 # ---------------------------------------------------------------------------
 # CATÁLOGOS Y TABLAS DE REFERENCIA (EN MAYÚSCULAS)
@@ -45,7 +47,7 @@ CATALOGO_YUCATAN = {
 }
 
 OPCIONES_LENGUA_VALIDAS = [
-    "MAYA", "CH'OL", "TZELTAL", "ZAPOTECO", "NÁHUATL", "MIXTECO", "NINGUNA"
+    "MAYA", "CH'OL", "TZELTAL", "TZOTZIL", "ZAPOTECO", "NÁHUATL", "MIXTECO", "NINGUNA"
 ]
 
 MAPEO_ESTADOS = {
@@ -60,7 +62,6 @@ MAPEO_ESTADOS = {
     "DISTRITO FEDERAL": "CIUDAD DE MÉXICO",
 }
 
-# Catálogo oficial para corregir ortografía y acentuación
 CATALOGO_ESPECIALIDADES = [
     "ADMINISTRACIÓN",
     "FÍSICO-MATEMÁTICO",
@@ -85,15 +86,17 @@ ALIASES_COMUNES = {
     "REFRIGERACION": "REFRIGERACIÓN Y CLIMATIZACIÓN"
 }
 
-# Reglas generales de acentuación para carreras no registradas en el catálogo
 REGLAS_ACENTUACION_AUTOMATICA = [
-    (r"ION\b", "IÓN"),       # Produccion -> PRODUCCIÓN, Computacion -> COMPUTACIÓN
-    (r"ICA\b", "ÍCA"),       # Mecatronica -> MECATRÓNICA, Informatica -> INFORMÁTICA
-    (r"ICO\b", "ÍCO"),       # Tecnico -> TÉCNICO, Clinico -> CLÍNICO
-    (r"ERIA\b", "ERÍA"),     # Enfermeria -> ENFERMERÍA, Puericultura -> PUERICULTURA
-    (r"GRAFIA\b", "GRAFÍA"), # Diseno Grafico -> DISEÑO GRAFÍA / FOTOGRAFÍA
+    (r"ION\b", "IÓN"),
+    (r"ICA\b", "ÍCA"),
+    (r"ICO\b", "ÍCO"),
+    (r"ERIA\b", "ERÍA"),
+    (r"GRAFIA\b", "GRAFÍA"),
 ]
 
+# ---------------------------------------------------------------------------
+# FUNCIONES DE APOYO Y LIMPIEZA DE TEXTO
+# ---------------------------------------------------------------------------
 
 def _quitar_acentos(texto):
     """Elimina acentos de una cadena para hacer comparaciones flexibles."""
@@ -125,24 +128,58 @@ MAPEO_NORMALIZADO = {
 }
 
 
-# ---------------------------------------------------------------------------
-# FUNCIONES DE NORMALIZACIÓN
-# ---------------------------------------------------------------------------
-
 def normalizar_texto_basico(texto):
-    """Quita espacios al inicio/fin, reduce espacios múltiples y convierte a MAYÚSCULAS."""
+    """Limpia texto libre: elimina acentos, convierte a mayúsculas y quita espacios extra."""
     if pd.isna(texto):
-        return texto
-    cadena = str(texto).strip()
-    cadena = re.sub(r"\s+", " ", cadena)
-    return cadena.upper()
+        return "NO ESPECIFICADO"
 
+    cadena = str(texto).strip().upper()
+    cadena = "".join(
+        c
+        for c in unicodedata.normalize("NFD", cadena)
+        if unicodedata.category(c) != "Mn"
+    )
+    cadena = re.sub(r"\s+", " ", cadena)
+    return cadena if cadena else "NO ESPECIFICADO"
+
+
+def extraer_edad_segura(valor):
+    """Devuelve la edad solo si el valor es inequívoco, como 25 o '25 años'."""
+    if pd.isna(valor):
+        return None
+    if isinstance(valor, (int, float)):
+        numero = pd.to_numeric(valor, errors="coerce")
+        if pd.isna(numero) or not float(numero).is_integer():
+            return None
+        return int(numero)
+
+    coincidencia = re.fullmatch(
+        r"(\d{1,2})(?:\s*(?:años?|anos?))?",
+        str(valor).strip(),
+        flags=re.IGNORECASE,
+    )
+    return int(coincidencia.group(1)) if coincidencia else None
+
+
+# Normalización de edad: conserva solo formatos inequívocos.
+
+def normalizar_edad(df):
+    """Extrae únicamente el valor entero de la columna Edad."""
+    df_res = df.copy()
+
+    col_edad = next((c for c in df_res.columns if "edad" in c.lower()), None)
+
+    if col_edad:
+        df_res[col_edad] = df_res[col_edad].apply(extraer_edad_segura)
+
+    return df_res
+
+# ---------------------------------------------------------------------------
+# NORMALIZACIÓN DE UBICACIÓN Y LENGUA INDÍGENA
+# ---------------------------------------------------------------------------
 
 def normalizar_ubicacion_geografica(df):
-    """
-    Normaliza la información geoestadística e inserta las 5 columnas auditadas
-    del INEGI directamente al lado de las columnas originales de Entidad y Municipio.
-    """
+    """Normaliza la información geoestadística e inserta las 5 columnas auditadas."""
     df_res = df.copy()
 
     col_estado = next((c for c in df_res.columns if "entidad" in c.lower() or "estado" in c.lower()), None)
@@ -151,11 +188,8 @@ def normalizar_ubicacion_geografica(df):
     if not col_estado or not col_municipio:
         return df_res
 
-    claves_entidad = []
-    entidades_norm = []
-    claves_muni = []
-    munis_norm = []
-    estados_validacion = []
+    claves_entidad, entidades_norm = [], []
+    claves_muni, munis_norm, estados_validacion = [], [], []
 
     for _, row in df_res.iterrows():
         ent_orig = str(row[col_estado]).strip() if pd.notna(row[col_estado]) else ""
@@ -167,7 +201,6 @@ def normalizar_ubicacion_geografica(df):
         if _quitar_acentos(ent_mapeada) == "YUCATAN":
             clave_ent = CATALOGO_YUCATAN["clave_entidad"]
             ent_norm = CATALOGO_YUCATAN["nombre_entidad"]
-
             muni_clean = _quitar_acentos(muni_orig.upper())
 
             if muni_clean in MAPEO_BUSQUEDA_MUNICIPIOS:
@@ -175,13 +208,18 @@ def normalizar_ubicacion_geografica(df):
                 muni_norm = m_norm
                 est_val = "VÁLIDO"
             else:
-                # Intento con Fuzzy Matching para municipios con errores ortográficos
-                coincidencia_muni, score_muni = process.extractOne(
-                    muni_clean, list(MAPEO_BUSQUEDA_MUNICIPIOS.keys())
-                ) if muni_clean else (None, 0)
+                coincidencia_muni = (
+                    process.extractOne(
+                        muni_clean, list(MAPEO_BUSQUEDA_MUNICIPIOS.keys())
+                    )
+                    if muni_clean
+                    else None
+                )
 
-                if score_muni >= 85:
-                    clave_muni, m_norm = MAPEO_BUSQUEDA_MUNICIPIOS[coincidencia_muni]
+                if coincidencia_muni is not None and coincidencia_muni[1] >= 80:
+                    clave_muni, m_norm = MAPEO_BUSQUEDA_MUNICIPIOS[
+                        coincidencia_muni[0]
+                    ]
                     muni_norm = m_norm
                     est_val = "VÁLIDO"
                 else:
@@ -201,14 +239,12 @@ def normalizar_ubicacion_geografica(df):
         munis_norm.append(muni_norm)
         estados_validacion.append(est_val)
 
-    # Crear las columnas nuevas en el DataFrame
     df_res["Clave entidad"] = claves_entidad
     df_res["Entidad normalizada"] = entidades_norm
     df_res["Clave municipio"] = claves_muni
     df_res["Municipio normalizado"] = munis_norm
     df_res["Estado"] = estados_validacion
 
-    # Reorganizar las columnas para colocar las 5 nuevas tras la columna Municipio original
     columnas = list(df_res.columns)
     nuevas_cols = ["Clave entidad", "Entidad normalizada", "Clave municipio", "Municipio normalizado", "Estado"]
     
@@ -222,99 +258,251 @@ def normalizar_ubicacion_geografica(df):
 
 
 def normalizar_lengua_indigena(df):
-    """Sincroniza y normaliza a MAYÚSCULAS las respuestas sobre lengua indígena."""
+    """Sincroniza y normaliza las respuestas sobre lengua indígena."""
     df_res = df.copy()
-    col_habla = next((c for c in df_res.columns if "hablas" in c.lower() and "lengua" in c.lower()), None)
-    col_cual = next((c for c in df_res.columns if "indica cual" in c.lower() or "especifica" in c.lower()), None)
+
+    columnas_normalizadas = {
+        columna: quitar_acentos_mayusculas(str(columna))
+        for columna in df_res.columns
+    }
+
+    col_habla = next(
+        (
+            columna
+            for columna, nombre in columnas_normalizadas.items()
+            if "HABLA" in nombre and ("LENGUA" in nombre or "INDIGENA" in nombre)
+        ),
+        None
+    )
+
+    col_cual = next(
+        (
+            columna
+            for columna, nombre in columnas_normalizadas.items()
+            if columna != col_habla
+            and any(
+                patron in nombre
+                for patron in (
+                    "INDICA CUAL",
+                    "ESPECIFICA",
+                    "CUAL ES",
+                    "COLUMNA 10",
+                    "COLUMNA_10",
+                )
+            )
+        ),
+        None,
+    )
+
+    if col_cual is None:
+        col_cual = next(
+            (
+                columna
+                for columna, nombre in columnas_normalizadas.items()
+                if columna != col_habla and "LENGUA" in nombre
+            ),
+            None,
+        )
+
+    if col_cual and "columna" in col_cual.lower():
+        nuevo_nombre = "Lengua indígena especificada"
+        df_res.rename(columns={col_cual: nuevo_nombre}, inplace=True)
+        col_cual = nuevo_nombre
 
     if col_habla and col_cual:
-        filtro_no = df_res[col_habla].astype(str).str.strip().str.upper().isin(["NO", "FALSE", "0"])
-        df_res.loc[filtro_no, col_cual] = "NINGUNA"
-
         def _mapear_lengua(val):
-            if pd.isna(val) or str(val).strip().upper() in ["", "ELEGIR"]:
+            if pd.isna(val) or str(val).strip().upper() in [
+                "",
+                "ELEGIR",
+                "NAN",
+                "NONE",
+                "N/A",
+                "NA",
+            ]:
                 return "NINGUNA"
+
             val_clean = str(val).strip().upper()
             val_sin_acento = _quitar_acentos(val_clean)
-            
+
+            # Buscar en catálogo
             for opcion in OPCIONES_LENGUA_VALIDAS:
                 if val_sin_acento == _quitar_acentos(opcion):
                     return opcion
+
             return val_clean
 
+        # 1. Normalizar la columna con el valor escrito (ej. TZELTAL, MAYA, etc.)
         df_res[col_cual] = df_res[col_cual].apply(_mapear_lengua)
+
+        # 2. Normalizar respuestas de confirmación removiendo acentos ("SÍ" -> "SI")
+        habla_sin_acentos = df_res[col_habla].apply(
+            lambda x: _quitar_acentos(str(x)).strip().upper()
+        )
+        filtro_no = habla_sin_acentos.isin(
+            ["NO", "FALSE", "0", "N/A", "NINGUNA", "NONE"]
+        )
+        filtro_si = habla_sin_acentos.isin(["SI", "YES", "TRUE", "1"])
+
+        # 3. Solo si respondió "NO" de manera explícita, se fuerza "NINGUNA"
+        df_res.loc[filtro_no, col_cual] = "NINGUNA"
+
+        # 4. Estandarizar la respuesta principal a SI o NO impecables
+        df_res.loc[filtro_si, col_habla] = "SI"
+        df_res.loc[filtro_no, col_habla] = "NO"
 
     return df_res
 
 
+# ---------------------------------------------------------------------------
+# CORRECCIÓN DE ESPECIALIDADES Y EJECUCIÓN GLOBAL
+# ---------------------------------------------------------------------------
+
 def corregir_especialidad(texto_original):
-    """
-    Normaliza y acentúa cualquier especialidad ingresada.
-    Usa un enfoque multinivel:
-    1. Aliases directos.
-    2. Coincidencia exacta o por subcadena en catálogo.
-    3. Fuzzy matching (coincidencia difusa >= 80% de similitud).
-    4. Aplicación de reglas generales de acentuación ortográfica.
-    """
+    """Normaliza y acentúa cualquier especialidad ingresada."""
     texto_clean = quitar_acentos_mayusculas(texto_original)
-    
+
     if not texto_clean:
         return ""
-    
-    # 1. Búsqueda por alias o abreviatura común
+
     if texto_clean in ALIASES_COMUNES:
         return ALIASES_COMUNES[texto_clean]
-    
-    # 2. Coincidencia exacta en catálogo oficial
+
     if texto_clean in MAPEO_NORMALIZADO:
         return MAPEO_NORMALIZADO[texto_clean]
-    
-    # 3. Coincidencia por subcadena dentro del catálogo
+
     for clave_clean, nombre_oficial in MAPEO_NORMALIZADO.items():
         if clave_clean in texto_clean or texto_clean in clave_clean:
             return nombre_oficial
 
-    # 4. Fuzzy Matching contra el catálogo de especialidades
-    coincidencia, porcentaje = process.extractOne(texto_clean, list(MAPEO_NORMALIZADO.keys()))
-    if porcentaje >= 80:
-        return MAPEO_NORMALIZADO[coincidencia]
+    coincidencia = process.extractOne(
+        texto_clean, list(MAPEO_NORMALIZADO.keys())
+    )
+    if coincidencia is not None and coincidencia[1] >= 80:
+        return MAPEO_NORMALIZADO[coincidencia[0]]
 
-    # 5. Para carreras no registradas: Acentuación ortográfica automática por patrones
     texto_corregido = texto_clean
     for patron, reemplazo in REGLAS_ACENTUACION_AUTOMATICA:
         texto_corregido = re.sub(patron, reemplazo, texto_corregido)
 
     return texto_corregido
 
+# ==========================================
+# NORMALIZACION Y CATEGORIZACION DE SUBSISTEMAS DE BACHILLERATO
+# ==========================================
+
+
+def categorizar_subsistema(texto_limpio):
+    """Agrupa el bachillerato en su subsistema o sector correspondiente."""
+    texto_limpio = str(texto_limpio).strip().upper()
+
+    if texto_limpio in ["NO ESPECIFICADO", "NAN", ""]:
+        return "NO ESPECIFICADO"
+
+    # 1. Colegios de Bachilleres (COBAY, COBACAM, COBAQ, etc.)
+    if re.search(
+        r"\b(COBA[A-Z]*|COLEGIO DE BACHILLERES)\b", texto_limpio
+    ):
+        return "COLEGIO DE BACHILLERES"
+
+    # 2. Preparatorias Universitarias Públicas (UADY, UNAM, UANL, etc.)
+    elif re.search(
+        r"\b(UADY|UNAM|UANL|IPN|UDG|UNIVERSIDAD)\b", texto_limpio
+    ):
+        return "PREPARATORIA UNIVERSITARIA"
+
+    # 3. Educación Técnica (CBTIS, CBTA, CECYTE, etc.)
+    elif re.search(
+        r"\b(CBTIS|CBTA|CETIS|CETMAR|CECYTE|CECYTEY)\b", texto_limpio
+    ):
+        return "EDUCACIÓN TÉCNICA"
+
+    # 4. Telebachillerato
+    elif re.search(r"\b(TELEBACHILLERATO|TBC|TELEBACH)\b", texto_limpio):
+        return "TELEBACHILLERATO"
+
+    # 5. CONALEP
+    elif re.search(r"\b(CONALEP)\b", texto_limpio):
+        return "CONALEP"
+
+    # 6. Escuelas Privadas / Particulares
+    elif re.search(
+        r"\b(INCORPORADA|PARTICULAR|COLEGIO|INSTITUTO|LICEO|CENTRO DE ESTUDIOS|UNIVERSITARIO)\b",
+        texto_limpio,
+    ):
+        return "BACHILLERATO PRIVADO"
+
+    # 7. Preparatorias Estatales / Generales
+    elif re.search(r"\b(PREPA|PREPARATORIA|ESTATAL)\b", texto_limpio):
+        return "PREPARATORIA ESTATAL / GENERAL"
+
+    else:
+        return "OTRO / NO CLASIFICADO"
+
+
+def procesar_columna_bachillerato(df):
+    """Inserta la nueva columna 'Subsistema_Bachillerato' justo después de la columna original."""
+    df_res = df.copy()
+
+    # Búsqueda flexible de la columna de bachillerato
+    col_bach = next(
+        (c for c in df_res.columns if "bachillerato" in c.lower()), None
+    )
+
+    if col_bach:
+        # Obtenemos la posición actual de la columna original
+        idx_col = df_res.columns.get_loc(col_bach)
+
+        # Generamos la lista de categorías
+        categorias = df_res[col_bach].apply(categorizar_subsistema)
+
+        # Insertamos la columna pegada a la de bachillerato para que sea visible de inmediato
+        df_res.insert(
+            idx_col + 1, "Subsistema_Bachillerato", categorias
+        )
+
+    return df_res
+
+
+
+
+#ejecuta la normalizacion
 
 def ejecutar_normalizacion(df):
-    """Ejecuta el flujo completo de normalización en el orden correcto."""
+    """Ejecuta el flujo completo de normalización."""
     df_norm = df.copy()
 
-    # 1. Limpieza inicial de espacios y conversión global a MAYÚSCULAS
-    columnas_texto = df_norm.select_dtypes(include=["object", "string"]).columns
+    # Limpieza global de espacios y mayúsculas
+    columnas_texto = df_norm.select_dtypes(
+        include=["object", "string"]
+    ).columns
     for col in columnas_texto:
         df_norm[col] = df_norm[col].apply(normalizar_texto_basico)
 
-    # 2. Normalización y validación geoestadística con reglas INEGI
+    # Procesar ubicación, lengua indígena y edad
     df_norm = normalizar_ubicacion_geografica(df_norm)
-
-    # 3. Sincronización de campos de lengua indígena
     df_norm = normalizar_lengua_indigena(df_norm)
+    df_norm = normalizar_edad(df_norm)
 
-    # 4. Normalización y corrección de especialidades/capacitaciones
-    col_esp = "Especialidad y/o capacitación que cursaste:"
-    if col_esp in df_norm.columns:
+    # ⚡ AQUÍ SE INSERTAN LAS DOS COLUMNAS DE BACHILLERATO:
+    df_norm = procesar_columna_bachillerato(df_norm)
+
+    col_esp = next(
+        (
+            c
+            for c in df_norm.columns
+            if "especialidad" in c.lower() or "capacitacion" in c.lower()
+        ),
+        None,
+    )
+    if col_esp:
         df_norm[col_esp] = df_norm[col_esp].apply(corregir_especialidad)
 
     return df_norm
 
 
+
 def guardar_datos_normalizados(df_normalizado, ruta_salida):
-    """
-    Exporta el DataFrame normalizado a Excel (.xlsx) o CSV (.csv).
-    Maneja excepciones de permisos si el archivo está abierto.
-    """
+    """Exporta el DataFrame normalizado a Excel (.xlsx) o CSV (.csv)."""
     _, extension = os.path.splitext(ruta_salida)
     extension = extension.lower()
 
@@ -327,22 +515,14 @@ def guardar_datos_normalizados(df_normalizado, ruta_salida):
                 for col in worksheet.columns:
                     max_len = 0
                     col_letter = col[0].column_letter
-                    
                     for cell in col:
                         valor = str(cell.value) if cell.value is not None else ""
                         if len(valor) > max_len:
                             max_len = len(valor)
-                    
                     ancho_ajustado = min(max(max_len + 3, 14), 60)
                     worksheet.column_dimensions[col_letter].width = ancho_ajustado
-
         else:
-            df_normalizado.to_csv(
-                ruta_salida, 
-                index=False, 
-                encoding="utf-8-sig", 
-                sep=","
-            )
+            df_normalizado.to_csv(ruta_salida, index=False, encoding="utf-8-sig", sep=",")
 
         print(f"✅ Archivo exportado correctamente en: {ruta_salida}")
         return ruta_salida
